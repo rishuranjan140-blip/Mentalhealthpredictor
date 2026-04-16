@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <h1>Mental Health Predictor</h1>
+            <p>Your well-being matters. Answer a few questions to understand your mental state.</p>
+        </header>
+
+        <!-- Main Card area with glassmorphism -->
+        <main class="card glass">
+            
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="screen active">
+                <h2>Welcome</h2>
+                <div class="description-box mb-2">
+                    <p><strong>About this test:</strong> This assessment asks you a few simple questions regarding your mental health over the last few months. The test takes about 2 minutes to complete and the information you provide is entirely private.</p>
+                    <p style="margin-top: 10px;"><strong>Aim of the test:</strong> The goal is to compare your current mental health habits and patterns against an aggregated dataset using Machine Learning models to predict the likelihood of depression.</p>
+                </div>
+                <button class="btn primary mt-2" onclick="startAssessment()">Start Assessment</button>
+            </div>
+
+            <!-- Questionnaire Screen -->
+            <div id="question-screen" class="screen hidden">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <h3 id="question-text" class="question-text"></h3>
+                <div id="options-container" class="options-container">
+                    <!-- Options dynamically loaded here -->
+                </div>
+                <div class="controls">
+                    <button class="btn secondary" id="prev-btn" onclick="prevQuestion()" disabled>Previous</button>
+                    <button class="btn primary" id="next-btn" onclick="nextQuestion()">Next</button>
+                </div>
+            </div>
+
+            <!-- Loading Screen -->
+            <div id="loading-screen" class="screen hidden">
+                <div class="loader"></div>
+                <h2>Analyzing your responses...</h2>
+                <p>Running multi-model predictions</p>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="screen hidden">
+                <h2>Your Assessment Results</h2>
+                
+                <div class="result-summary">
+                    <div class="decision-card">
+                        <h3 id="final-decision" class="gradient-text"></h3>
+                        <p id="severity-label" class="severity-badge"></p>
+                    </div>
+                </div>
+
+                <div class="models-grid">
+                    <div class="model-item">
+                        <span>K-Means Model</span>
+                        <span id="model-kmeans" class="badge"></span>
+                    </div>
+                    <div class="model-item">
+                        <span>Hierarchical Model</span>
+                        <span id="model-hier" class="badge"></span>
+                    </div>
+                    <div class="model-item">
+                        <span>DBSCAN Model</span>
+                        <span id="model-dbscan" class="badge"></span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="likelihoodChart"></canvas>
+                </div>
+
+                <div class="support-message glass highlight-box">
+                    <p id="support-message-text"></p>
+                </div>
+
+                <button class="btn primary mt-2" onclick="location.reload()">Take Assessment Again</button>
+            </div>
+            
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
